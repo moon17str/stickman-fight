@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Debat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Arena Kuis Debat</h1>
+    <p id="status">Pilih bantahan paling logis untuk setiap argumen.</p>
+
+    <section id="name-gate" class="name-gate">
+      <label for="player-name-input" class="name-label">Nama / Alias Peserta</label>
+      <div class="name-row">
+        <input
+          id="player-name-input"
+          class="name-input"
+          type="text"
+          maxlength="30"
+          placeholder="Tulis nama atau aliasmu..."
+        />
+        <button id="enter-arena-btn" class="btn" type="button">Masuk Arena</button>
+      </div>
+      <p id="name-error" class="feedback hidden"></p>
+    </section>
+
+    <div id="arena-box" class="hidden">
+      <div class="player-bar">
+        <span>Peserta: <strong id="player-name-display">-</strong></span>
+        <button id="change-name-btn" class="mini-btn" type="button">Ganti Nama</button>
+      </div>
+
+      <div class="mode-switch">
+        <button id="mode-quiz-btn" class="mode-btn active" type="button">Kuis Pilihan</button>
+        <button id="mode-debate-btn" class="mode-btn" type="button">Arena Debat (Ketik)</button>
+      </div>
+
+      <div id="quiz-box">
+        <p id="question" class="question"></p>
+        <div id="options" class="options"></div>
+        <p id="feedback" class="feedback"></p>
+        <button id="next-btn" class="btn hidden" type="button">Lanjut</button>
+      </div>
+
+      <div id="result-box" class="hidden">
+        <h2 id="score-text"></h2>
+        <p id="score-note"></p>
+        <button id="restart-btn" class="btn" type="button">Main Lagi</button>
+      </div>
+
+      <section id="debate-box" class="hidden">
+        <p id="debate-topic" class="question"></p>
+        <p id="debate-hint" class="feedback"></p>
+
+        <textarea
+          id="debate-input"
+          class="debate-textarea"
+          rows="5"
+          placeholder="Ketik bantahan atau argumenmu di sini..."
+        ></textarea>
+
+        <div class="debate-actions">
+          <button id="submit-debate-btn" class="btn" type="button">Nilai Argumen</button>
+          <button id="next-debate-btn" class="btn hidden" type="button">Topik Berikutnya</button>
+        </div>
+
+        <div id="debate-result" class="debate-result hidden">
+          <h2 id="debate-score"></h2>
+          <p id="debate-verdict" class="feedback"></p>
+          <p id="debate-matched" class="feedback"></p>
+          <details class="key-box">
+            <summary>Lihat acuan jawabanmu</summary>
+            <p id="debate-reference" class="feedback"></p>
+          </details>
+        </div>
+
+        <div id="leaderboard-box" class="leaderboard-box">
+          <div class="leaderboard-header">
+            <strong>Papan Skor Arena Debat</strong>
+            <button id="clear-leaderboard-btn" class="mini-btn" type="button">Reset</button>
+          </div>
+          <ol id="leaderboard-list" class="leaderboard-list"></ol>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
