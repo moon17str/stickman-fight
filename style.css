@@ -1,185 +1,48 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Donghua Cultivator — Dharma Body</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div class="hud">
+      <span>DAO-1</span>
+      <div class="bar"><div id="hp1" class="fill"></div></div>
+      <span id="comboTxt" class="combo"></span>
+      <div class="bar"><div id="hp2" class="fill e"></div></div>
+      <span>DEMON</span>
+    </div>
 
-body {
-  font-family: system-ui, -apple-system, sans-serif;
-  background: #0f172a;
-  color: #e2e8f0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-}
+    <div class="stage">
+      <canvas id="c" width="1920" height="1080"></canvas>
+      <div id="over" class="over">
+        <h2 id="win"></h2>
+        <button id="retry" type="button">Tantang Ulang</button>
+      </div>
+    </div>
 
-.container {
-  width: 100%;
-  max-width: 560px;
-  background: #1e293b;
-  padding: 24px;
-  border-radius: 14px;
-}
+    <div class="controls">
+      <div class="dpad">
+        <button data-k="KeyW" type="button">▲</button>
+        <button data-k="KeyA" type="button">◀</button>
+        <button data-k="KeyS" type="button">▼</button>
+        <button data-k="KeyD" type="button">▶</button>
+      </div>
+      <div class="skills">
+        <button data-k="KeyJ" type="button">Black Orb</button>
+        <button data-k="KeyK" type="button">Void Step</button>
+        <button data-k="KeyL" type="button">Slam</button>
+        <button data-k="KeyH" type="button">Rift Fist</button>
+        <button data-k="KeyG" type="button">Dharma</button>
+        <button data-k="KeyF" type="button">Air-Walk</button>
+      </div>
+    </div>
+  </div>
 
-h1 {
-  font-size: 1.6rem;
-  margin-bottom: 6px;
-}
-
-#status {
-  color: #94a3b8;
-  font-size: 0.95rem;
-  margin-bottom: 20px;
-}
-
-.question {
-  font-size: 1.1rem;
-  line-height: 1.5;
-  margin-bottom: 16px;
-  font-weight: 600;
-}
-
-.options {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.option-btn {
-  text-align: left;
-  background: #334155;
-  color: #f1f5f9;
-  border: 1px solid #475569;
-  padding: 12px 14px;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  cursor: pointer;
-}
-
-.option-btn.correct {
-  background: #166534;
-  border-color: #22c55e;
-}
-
-.option-btn.wrong {
-  background: #7f1d1d;
-  border-color: #ef4444;
-}
-
-.feedback {
-  color: #cbd5e1;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  margin-bottom: 16px;
-}
-
-.btn {
-  display: inline-block;
-  background: #38bdf8;
-  color: #0f172a;
-  border: none;
-  font-weight: 700;
-  padding: 10px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.hidden {
-  display: none;
-}
-
-.mode-switch {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-
-.mode-btn {
-  flex: 1;
-  background: #0f172a;
-  color: #94a3b8;
-  border: 1px solid #334155;
-  padding: 9px 12px;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.mode-btn.active {
-  background: #38bdf8;
-  color: #0f172a;
-  border-color: #38bdf8;
-}
-
-.debate-textarea {
-  width: 100%;
-  background: #0f172a;
-  color: #f1f5f9;
-  border: 1px solid #475569;
-  border-radius: 10px;
-  padding: 12px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  resize: vertical;
-  margin-bottom: 12px;
-}
-
-.debate-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-
-.debate-result {
-  background: #0f172a;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 16px;
-}
-
-.key-box {
-  margin-top: 10px;
-  color: #94a3b8;
-}
-
-.leaderboard-box {
-  margin-top: 18px;
-  background: #0f172a;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 14px;
-}
-
-.leaderboard-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.leaderboard-list {
-  list-style: none;
-  display: grid;
-  gap: 8px;
-}
-
-.leaderboard-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 8px;
-  padding: 9px 12px;
-  font-size: 0.9rem;
-}
-
-.leaderboard-meta {
-  color: #94a3b8;
-  font-size: 0.82rem;
-}
+  <div id="err"></div>
+  <script src="game.js"></script>
+</body>
+</html>
